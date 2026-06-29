@@ -1,0 +1,29 @@
+# Maven
+target/
+
+# Kotlin
+*.class
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfplan
+terraform/.terraform.lock.hcl
+
+# OS
+.DS_Store
+
+# Build caches
+.gradle/
+
+# Local config
+.claude/settings.local.json
+.pi/

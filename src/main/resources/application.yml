@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: azure-jca-spring-reproduction
+
+  cloud:
+    azure:
+      keyvault:
+        jca:
+          vaults:
+            # Name referenced by the SSL bundle's `keystore.keyvault-ref` below.
+            # Override the endpoint via the AZURE_KEY_VAULT_URI environment
+            # variable after running `terraform apply`.
+            my-vault:
+              endpoint: ${AZURE_KEY_VAULT_URI:https://your-key-vault-name.vault.azure.net/}
+
+  ssl:
+    bundle:
+      # Azure Key Vault JCA-backed SSL bundles live under this prefix.
+      keyvault:
+        client-bundle:
+          # This bundle is used for outbound client (mTLS) authentication.
+          for-client-auth: true
+          key:
+            # The alias the application actually uses. The bug is that the JCA
+            # provider eagerly loads *all* certificates in the vault, so this
+            # alias being valid/enabled does not prevent the failure when
+            # another certificate is disabled.
+            alias: client-cert-active
+          keystore:
+            # References the vault name defined above under
+            # spring.cloud.azure.keyvault.jca.vaults.
+            keyvault-ref: my-vault
